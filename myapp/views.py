@@ -5,11 +5,20 @@ from django.http import HttpResponse
 def home(request):
     return HttpResponse("<h1>Welcome to Little Lemon!</h1>")
 
+def menu(request):
+    return HttpResponse("Menu for Little Lemon")
+
+def about(request):
+    return HttpResponse("About Us")
+
+def book(request):
+    return HttpResponse("Make a booking")
+
 def drinks(request, drink_name):
-    d = {
+    drink = {
         'mocha' : 'type of coffee',
         'tea' : 'type of beverage',
         'lemonade' : 'type of refreshment',
     }
-    choice_of_drink = d.get(drink_name, "Drink not available")
+    choice_of_drink = drink.get(drink_name, "Drink not available")  # it can be written as choice_of_drink = drink[drink_name]
     return HttpResponse(f"<h2> {drink_name} </h2>" + choice_of_drink)
